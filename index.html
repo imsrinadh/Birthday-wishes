@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="name-input-body">
+
+<div class="name-screen">
+  <div class="name-page">
+    <h1>🎉 Birthday Surprise 🎉</h1>
+    <input type="text" id="nameInput" placeholder="Enter Birthday Person's Name" autofocus>
+    <br>
+    <button id="setNameBtn">Let's Celebrate!</button>
+  </div>
+</div>
+
+<script>
+  const nameInput = document.getElementById("nameInput");
+  const setNameBtn = document.getElementById("setNameBtn");
+
+  function startCelebration() {
+    const name = nameInput.value.trim();
+    if (name) {
+      sessionStorage.setItem("birthdayName", name);
+      window.location.href = "birthday.html";
+    } else {
+      nameInput.style.border = "3px solid #ff5252";
+      nameInput.placeholder = "Please enter a name!";
+      setTimeout(() => {
+        nameInput.style.border = "none";
+        nameInput.placeholder = "Enter Birthday Person's Name";
+      }, 1500);
+    }
+  }
+
+  setNameBtn.addEventListener("click", startCelebration);
+  nameInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") startCelebration();
+  });
+</script>
+
+</body>
+</html>

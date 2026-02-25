@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="birthday-body">
+
+<div id="bgLayer"></div>
+<canvas id="fireworks"></canvas>
+
+<div class="card">
+  <div id="giftContainer" class="gift-container">
+    
+    <!-- Birthday Cake (Hidden Initially) -->
+    <div class="cake-container" id="cakeContainer">
+      <div class="candle-holder" id="candleHolder">
+        <!-- Candles will be added dynamically -->
+      </div>
+      <div class="cake-layer cake-top"></div>
+      <div class="cake-layer cake-middle"></div>
+      <div class="cake-layer cake-bottom"></div>
+      <div class="cake-plate"></div>
+    </div>
+    
+    <!-- Gift Box Components -->
+    <div class="gift-wrapper" id="giftWrapper">
+      <div class="gift-lid" id="giftLid">
+        <div class="lid-top"></div>
+      </div>
+      <div class="gift-box">
+        <div class="ribbon-vertical"></div>
+        <div class="ribbon-horizontal"></div>
+      </div>
+    </div>
+  </div>
+
+  <h1 class="birthday-title">Happy Birthday <span class="party-emoji">🎉</span></h1>
+  <h2 class="name-title" id="nameHeading">Dear Friend</h2>
+
+  <div id="messageBox" class="message">
+    Another year older, another year stronger. This birthday marks not just your age, but the courage to chase bigger dreams and the discipline to turn them into reality.
+  </div>
+</div>
+
+<div class="balloons" id="balloons"></div>
+
+<!-- Audio Elements -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<audio id="openSound">
+  <source src="open.mp3" type="audio/mpeg">
+</audio>
+
+<script src="fireworks.js"></script>
+
+</body>
+</html>

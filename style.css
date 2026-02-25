@@ -1,0 +1,550 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Nunito', sans-serif;
+  background: #0a000f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==================== NEON BACKGROUND (JS-driven for cross-browser) ==================== */
+.birthday-body {
+  background: transparent;
+}
+
+/* Neon grid overlay */
+.birthday-body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==================== NAME INPUT SCREEN ==================== */
+.name-input-body {
+  background: linear-gradient(135deg, #0a0a2e 0%, #1a0040 50%, #0a1a0a 100%) !important;
+  animation: none !important;
+}
+
+.name-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.name-page {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 50px 60px;
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 0 40px rgba(204, 0, 255, 0.3),
+    0 0 80px rgba(0, 255, 255, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.name-page h1 {
+  color: #fff;
+  font-family: 'Fredoka One', cursive;
+  font-size: 46px;
+  margin-bottom: 30px;
+  text-shadow: 
+    0 0 20px rgba(255, 0, 128, 0.9),
+    0 0 40px rgba(0, 255, 255, 0.5);
+  letter-spacing: 1px;
+}
+
+.name-page input {
+  width: 320px;
+  padding: 15px;
+  font-size: 18px;
+  font-family: 'Nunito', sans-serif;
+  border: 2px solid rgba(204, 0, 255, 0.5);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  outline: none;
+  text-align: center;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.name-page input:focus {
+  border-color: #00ffff;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+.name-page input::placeholder { color: rgba(255,255,255,0.4); }
+
+.name-page button {
+  padding: 15px 50px;
+  font-size: 20px;
+  font-weight: 800;
+  font-family: 'Fredoka One', cursive;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff0080, #cc00ff, #00ccff);
+  background-size: 300% 300%;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 1px;
+  animation: btnGrad 3s ease infinite;
+}
+
+@keyframes btnGrad {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.name-page button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 30px rgba(255, 0, 128, 0.7), 0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* ==================== CANVAS ==================== */
+#fireworks {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: transparent;
+}
+
+/* ==================== BACKGROUND LAYER ==================== */
+#bgLayer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 20% 50%, #cc0066 0%, #220010 50%, #060005 100%);
+  transition: background 1.4s ease-in-out;
+}
+
+/* ==================== CARD ==================== */
+.card {
+  position: relative;
+  z-index: 10;
+  width: 430px;
+  padding: 40px 30px 35px;
+  background: rgba(5, 0, 20, 0.65);
+  backdrop-filter: blur(30px);
+  border-radius: 40px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 
+    0 0 60px rgba(255, 0, 128, 0.12),
+    0 0 120px rgba(0, 255, 255, 0.06),
+    0 30px 80px rgba(0,0,0,0.7);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0) scale(1); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-10px) scale(1.01); }
+  20%, 40%, 60%, 80% { transform: translateX(10px) scale(1.01); }
+}
+
+.card.shake { 
+  animation: shake 0.7s ease; 
+}
+
+/* ==================== GIFT CONTAINER ==================== */
+.gift-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 30px;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.gift-container:hover .gift-wrapper {
+  transform: scale(1.07);
+  filter: drop-shadow(0 0 25px rgba(255, 0, 128, 0.7));
+}
+
+/* ==================== GIFT WRAPPER ==================== */
+.gift-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* ==================== GIFT BOX ==================== */
+.gift-box {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 120px;
+  background: linear-gradient(145deg, #cc0055, #880033);
+  border-radius: 10px;
+  box-shadow: 
+    0 10px 30px rgba(0,0,0,0.6),
+    0 0 25px rgba(255, 0, 128, 0.3);
+  transition: all 0.8s ease;
+}
+
+.gift-wrapper.opening .gift-box {
+  opacity: 0.2;
+  transform: translateX(-50%) scale(0.85);
+}
+
+/* ==================== GIFT LID ==================== */
+.gift-lid {
+  position: absolute;
+  bottom: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 55px;
+  transform-origin: bottom left;
+  transition: all 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 10;
+}
+
+.lid-top {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #6600cc, #3d007a);
+  border-radius: 10px;
+  box-shadow: 
+    0 8px 25px rgba(0,0,0,0.5),
+    0 0 20px rgba(150, 0, 255, 0.4);
+  position: relative;
+}
+
+.lid-top::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle, #ffee00, #ff8800);
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(255,200,0,0.8), 0 3px 10px rgba(0,0,0,0.3);
+}
+
+.gift-wrapper.opening .gift-lid {
+  transform: translateX(-50%) translateY(-120px) rotateZ(-30deg) rotateX(-50deg);
+  opacity: 0;
+}
+
+/* ==================== RIBBONS ==================== */
+.ribbon-vertical {
+  position: absolute;
+  width: 22px;
+  height: 120px;
+  background: linear-gradient(180deg, #ffe600, #ff8800);
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  box-shadow: 0 0 15px rgba(255, 200, 0, 0.5);
+  z-index: 1;
+}
+
+.ribbon-horizontal {
+  position: absolute;
+  width: 160px;
+  height: 22px;
+  background: linear-gradient(90deg, #ff8800, #ffe600, #ff8800);
+  left: 0;
+  bottom: 60px;
+  box-shadow: 0 0 15px rgba(255, 200, 0, 0.5);
+  z-index: 1;
+}
+
+/* ==================== BIRTHDAY CAKE ==================== */
+.cake-container {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) scale(0) rotateY(180deg);
+  opacity: 0;
+  transition: all 1.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 5;
+}
+
+.cake-container.show {
+  transform: translateX(-50%) scale(1) rotateY(0deg);
+  opacity: 1;
+}
+
+.cake-layer {
+  position: relative;
+  margin: 0 auto;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+
+.cake-bottom {
+  width: 160px;
+  height: 38px;
+  background: linear-gradient(135deg, #d4a574 0%, #c89960 50%, #b8956a 100%);
+  border: 4px solid #8b6f47;
+}
+
+.cake-middle {
+  width: 135px;
+  height: 35px;
+  background: linear-gradient(135deg, #f4d8a8 0%, #e6c896 50%, #d4a574 100%);
+  border: 4px solid #b8956a;
+  position: relative;
+  top: -4px;
+}
+
+.cake-top {
+  width: 115px;
+  height: 42px;
+  background: linear-gradient(135deg, #ff4da6 0%, #ff0080 50%, #cc0066 100%);
+  border: 4px solid #ff0066;
+  position: relative;
+  top: -8px;
+  box-shadow: 0 0 20px rgba(255, 0, 128, 0.5);
+}
+
+.cake-top::after {
+  content: '🎂';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  opacity: 0.3;
+}
+
+.cake-plate {
+  width: 180px;
+  height: 12px;
+  background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 50%, #c0c0c0 100%);
+  border-radius: 50%;
+  margin: 0 auto;
+  position: relative;
+  top: -5px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+}
+
+/* ==================== CANDLES ==================== */
+.candle-holder {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 18px;
+  z-index: 10;
+}
+
+.candle {
+  position: relative;
+  width: 14px;
+  height: 45px;
+  background: linear-gradient(180deg, #fff9e6 0%, #ffe6cc 50%, #ffd9b3 100%);
+  border-radius: 5px 5px 2px 2px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+.candle::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 9px;
+  background: #1a1a1a;
+  border-radius: 50% 50% 0 0;
+}
+
+/* ==================== FLAME ==================== */
+.flame {
+  position: absolute;
+  top: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 32px;
+  background: radial-gradient(ellipse at 50% 85%, 
+    #ffffff 0%, #ffff99 15%, #ffd700 30%, 
+    #ff9800 55%, #ff6b00 75%, transparent 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  filter: blur(0.8px);
+  animation: flicker 0.12s infinite alternate;
+  box-shadow: 
+    0 0 10px rgba(255,215,0,0.9), 
+    0 0 20px rgba(255,165,0,0.7),
+    0 0 30px rgba(255,140,0,0.5);
+}
+
+@keyframes flicker {
+  0%   { transform: translateX(-50%) scale(1, 1) rotate(-3deg); }
+  100% { transform: translateX(-50%) scale(1.08, 0.92) rotate(3deg); }
+}
+
+.candle.blown .flame {
+  animation: blowOut 0.5s forwards;
+}
+
+@keyframes blowOut {
+  0%   { transform: translateX(-50%) scale(1); opacity: 1; }
+  50%  { transform: translateX(-25px) scale(1.6, 0.4); opacity: 0.6; }
+  100% { transform: translateX(-50px) scale(0); opacity: 0; }
+}
+
+.candle.blown::before {
+  animation: smoke 1.2s forwards;
+}
+
+@keyframes smoke {
+  0%   { width: 6px; height: 8px; opacity: 1; background: #2c2c2c; }
+  100% { width: 4px; height: 20px; opacity: 0; top: -30px; background: #999; }
+}
+
+/* ==================== HEADINGS ==================== */
+.party-emoji {
+  display: inline-block;
+  animation: spin 2s infinite linear;
+  margin-left: 8px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.birthday-title {
+  font-family: 'Fredoka One', cursive;
+  color: #fff;
+  font-size: 38px;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+  animation: neonTextCycle 4s infinite;
+}
+
+@keyframes neonTextCycle {
+  0%   { text-shadow: 0 0 10px #ff0080, 0 0 30px #ff0080, 0 0 60px #ff0080; color: #ff99cc; }
+  25%  { text-shadow: 0 0 10px #00ffff, 0 0 30px #00ffff, 0 0 60px #00ffff; color: #99ffff; }
+  50%  { text-shadow: 0 0 10px #ffee00, 0 0 30px #ffee00, 0 0 60px #ffee00; color: #ffff99; }
+  75%  { text-shadow: 0 0 10px #cc00ff, 0 0 30px #cc00ff, 0 0 60px #cc00ff; color: #e680ff; }
+  100% { text-shadow: 0 0 10px #ff0080, 0 0 30px #ff0080, 0 0 60px #ff0080; color: #ff99cc; }
+}
+
+.name-title {
+  font-family: 'Fredoka One', cursive;
+  color: #e0e0ff;
+  font-size: 30px;
+  margin-bottom: 25px;
+  text-shadow: 0 0 15px rgba(150, 100, 255, 0.8);
+  letter-spacing: 1px;
+}
+
+/* ==================== MESSAGE ==================== */
+.message {
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: #e8e8ff;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.4);
+}
+
+.message.show {
+  opacity: 1;
+}
+
+/* ==================== BALLOONS ==================== */
+.balloons {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -120px;
+  width: 50px;
+  height: 65px;
+  border-radius: 50%;
+  opacity: 0.9;
+  box-shadow: inset -8px -8px 15px rgba(0,0,0,0.25);
+  animation: float-up linear infinite;
+}
+
+.balloon::after {
+  content: '';
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 25px;
+  background: rgba(255,255,255,0.5);
+}
+
+.balloon::before {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border-radius: 50%;
+  filter: brightness(0.8);
+}
+
+@keyframes float-up {
+  to { transform: translateY(-130vh) rotate(25deg); }
+}
+
+/* ==================== INSTRUCTION ==================== */
+.instruction {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 20px;
+  font-family: 'Fredoka One', cursive;
+  text-align: center;
+  z-index: 100;
+  text-shadow: 
+    0 0 10px #00ffff,
+    0 0 25px #00ffff,
+    0 0 50px #00ffff;
+  animation: bounce 1.5s infinite;
+  pointer-events: none;
+  letter-spacing: 1px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-14px); }
+}
